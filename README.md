@@ -86,3 +86,27 @@ perlindungan halaman sistem, pengaturan situs, pesan masuk, dan manajemen penggu
 - Atur pengiriman email bila ingin notifikasi (saat ini pesan kontak hanya disimpan di CMS).
 - Pastikan `storage/`, `bootstrap/cache/`, dan `public/uploads/` dapat ditulis oleh web server.
 - Jalankan `php artisan optimize` dan `npm run build`.
+
+## Preview di Vercel
+
+Laravel berjalan di Vercel lewat runtime komunitas [`vercel-php`](https://github.com/vercel-community/php) (PHP 8.4).
+Ini cocok untuk **preview**, bukan produksi:
+
+- Database memakai `database/preview.sqlite` yang disalin ke `/tmp` saat server menyala.
+  Perubahan dari CMS dan pesan kontak hilang sendiri ketika instance di-restart.
+- Upload gambar tidak berfungsi (filesystem Vercel read-only).
+- Aset Vite di-build lokal dan ikut di-commit (`public/build`).
+
+Langkah deploy:
+
+1. Import repo ini di vercel.com → *Add New Project*. Biarkan *Framework Preset* = Other; pengaturan build diambil dari `vercel.json`.
+2. Tambahkan *Environment Variables*: `APP_KEY` (hasil `php artisan key:generate --show`), `APP_ENV=production`, `APP_DEBUG=false`.
+3. Deploy.
+
+Setiap kali mengubah tampilan atau data contoh, sebelum push jalankan:
+
+```bash
+npm run build
+# bila data contoh berubah:
+DB_DATABASE="$(pwd)/database/preview.sqlite" ADMIN_PASSWORD="ganti-ini" php artisan migrate:fresh --seed --force
+```
