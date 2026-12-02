@@ -1,0 +1,135 @@
+@import 'tailwindcss' source(none);
+@import 'quill/dist/quill.snow.css';
+
+@source '../views/layouts/admin.blade.php';
+@source '../views/admin';
+@source '../js/admin.js';
+/* Beberapa kelas warna ditulis di controller (mis. kartu statistik dashboard). */
+@source '../../app/Http/Controllers/Admin';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+@layer components {
+    .form-input {
+        display: block;
+        width: 100%;
+        border-radius: 0.5rem;
+        border: 1px solid var(--color-slate-300);
+        background: #fff;
+        padding: 0.55rem 0.75rem;
+        font-size: 0.875rem;
+        color: var(--color-slate-900);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+    }
+
+    .form-input:focus {
+        border-color: var(--color-teal-600);
+        outline: 3px solid rgb(13 148 136 / 0.18);
+    }
+
+    .form-input:disabled {
+        background: var(--color-slate-100);
+        color: var(--color-slate-500);
+    }
+
+    .form-input.has-error {
+        border-color: var(--color-red-500);
+    }
+
+    .btn-admin {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        border-radius: 0.5rem;
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        line-height: 1.25;
+        transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .btn-admin-primary {
+        background: var(--color-teal-700);
+        color: #fff;
+    }
+
+    .btn-admin-primary:hover {
+        background: var(--color-teal-800);
+    }
+
+    .btn-admin-ghost {
+        border: 1px solid var(--color-slate-300);
+        background: #fff;
+        color: var(--color-slate-700);
+    }
+
+    .btn-admin-ghost:hover {
+        background: var(--color-slate-50);
+    }
+
+    .btn-admin-danger {
+        border: 1px solid var(--color-red-200);
+        background: #fff;
+        color: var(--color-red-700);
+    }
+
+    .btn-admin-danger:hover {
+        background: var(--color-red-50);
+    }
+}
+
+/*
+ * Editor teks (Quill). Sengaja di luar @layer: CSS Quill di-import tanpa layer,
+ * dan aturan tanpa layer selalu menang atas aturan ber-layer.
+ */
+.editor-wrap .ql-toolbar.ql-snow {
+    border-radius: 0.5rem 0.5rem 0 0;
+    border-color: var(--color-slate-300);
+    background: var(--color-slate-50);
+}
+
+.editor-wrap .ql-container.ql-snow {
+    border-radius: 0 0 0.5rem 0.5rem;
+    border-color: var(--color-slate-300);
+    background: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+}
+
+.editor-wrap .ql-editor {
+    min-height: 14rem;
+    line-height: 1.7;
+}
+
+.editor-wrap .ql-editor > * + * {
+    margin-top: 0.75rem;
+}
+
+.editor-wrap .ql-editor h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.editor-wrap .ql-editor h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.editor-wrap .ql-editor blockquote {
+    border-left: 4px solid var(--color-slate-300);
+    padding-left: 1rem;
+    color: var(--color-slate-600);
+}

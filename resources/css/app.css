@@ -1,0 +1,234 @@
+@import 'tailwindcss' source(none);
+
+@source '../views/layouts/site.blade.php';
+@source '../views/site';
+@source '../js/app.js';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+/*
+ * Arah desain: Swiss. Latar abu netral, satu keluarga sans (Outfit) dengan kontras
+ * tipis/sangat tebal, satu aksen oranye, struktur dari garis rambut 1px.
+ * Warna diambil dari CMS (Pengaturan > Warna Tema) lewat <style> di layout.
+ */
+:root {
+    --c-primary: #111111;
+    --c-accent: #ff4f00;
+}
+
+@theme inline {
+    --font-sans: 'Outfit', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-display: 'Outfit', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+    --color-primary: var(--c-primary);
+    --color-primary-dark: color-mix(in srgb, var(--c-primary) 85%, black);
+    --color-primary-soft: #f4f4f5;
+    --color-accent: var(--c-accent);
+    --color-accent-dark: color-mix(in srgb, var(--c-accent) 85%, black);
+    --color-ink: var(--c-primary);
+    --color-muted: #5f5f66;
+    --color-line: #e4e4e7;
+    --color-surface: #f4f4f5;
+}
+
+@utility container-x {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1rem;
+
+    @media (min-width: 640px) {
+        padding-inline: 1.5rem;
+    }
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        color: var(--c-primary);
+        background: #f4f4f5;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--c-accent);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 0.375rem;
+        border: 1px solid transparent;
+        padding: 0.7rem 1.4rem;
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.2;
+        text-align: center;
+        transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    .btn-accent {
+        background: var(--c-accent);
+        color: #fff;
+    }
+
+    .btn-accent:hover {
+        background: color-mix(in srgb, var(--c-accent) 85%, black);
+    }
+
+    /* Garis tepi gelap di latar terang. */
+    .btn-outline {
+        border-color: var(--c-primary);
+        color: var(--c-primary);
+        background: transparent;
+    }
+
+    .btn-outline:hover {
+        background: var(--c-primary);
+        color: #fff;
+    }
+
+    /* Versi untuk latar gelap. */
+    .btn-outline-light {
+        border-color: rgb(255 255 255 / 0.7);
+        color: #fff;
+    }
+
+    .btn-outline-light:hover {
+        background: #fff;
+        color: var(--c-primary);
+    }
+
+    .btn-primary {
+        background: var(--c-primary);
+        color: #fff;
+    }
+
+    .btn-primary:hover {
+        background: var(--c-accent);
+    }
+
+    .section-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--c-accent);
+    }
+
+    .section-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.9rem, 4vw, 3rem);
+        font-weight: 800;
+        line-height: 1.02;
+        letter-spacing: -0.02em;
+        text-transform: uppercase;
+        color: var(--c-primary);
+    }
+
+    /* Grid garis rambut untuk blok gelap. */
+    .hairline-grid {
+        background-image:
+            linear-gradient(to right, rgb(255 255 255 / 0.07) 1px, transparent 1px),
+            linear-gradient(to bottom, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+        background-size: 72px 72px;
+    }
+
+    /* Gaya untuk isi yang ditulis di editor CMS. */
+    .prose-site {
+        color: #2a2a2e;
+        font-size: 1.0625rem;
+        font-weight: 300;
+        line-height: 1.75;
+    }
+
+    .prose-site > * + * {
+        margin-top: 1.1em;
+    }
+
+    .prose-site strong {
+        font-weight: 600;
+        color: var(--c-primary);
+    }
+
+    .prose-site h2 {
+        margin-top: 1.8em;
+        font-size: 1.75rem;
+        font-weight: 800;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        text-transform: uppercase;
+        color: var(--c-primary);
+    }
+
+    .prose-site h3 {
+        margin-top: 1.6em;
+        border-top: 1px solid #e4e4e7;
+        padding-top: 1em;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--c-primary);
+    }
+
+    .prose-site ul {
+        list-style: square;
+        padding-left: 1.2em;
+    }
+
+    .prose-site ol {
+        list-style: decimal-leading-zero;
+        padding-left: 2em;
+    }
+
+    .prose-site li + li {
+        margin-top: 0.4em;
+    }
+
+    .prose-site li::marker {
+        color: var(--c-accent);
+        font-weight: 600;
+    }
+
+    .prose-site a {
+        color: var(--c-primary);
+        font-weight: 500;
+        text-decoration: underline;
+        text-decoration-color: var(--c-accent);
+        text-underline-offset: 3px;
+    }
+
+    .prose-site blockquote {
+        border-left: 2px solid var(--c-accent);
+        padding-left: 1rem;
+        color: var(--color-muted);
+    }
+
+    .prose-site img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 0.5rem;
+    }
+
+    .prose-site table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .prose-site th,
+    .prose-site td {
+        border-bottom: 1px solid #e4e4e7;
+        padding: 0.6rem 0.8rem;
+        text-align: left;
+    }
+}
